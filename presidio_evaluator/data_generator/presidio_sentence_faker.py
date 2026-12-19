@@ -130,6 +130,7 @@ class PresidioSentenceFaker:
         if entity_providers is None:
             print("Using default entity providers")
             entity_providers = presidio_additional_entity_providers
+        self.seed(random_seed)
         if base_records is None:
             base_records = load_fake_person_df()
 
@@ -140,8 +141,6 @@ class PresidioSentenceFaker:
         )
         for entity_provider in entity_providers:
             self._sentence_faker.add_provider(entity_provider)
-
-        self.seed(random_seed)
 
         if not entity_type_mapping:
             print(

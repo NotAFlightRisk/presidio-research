@@ -73,3 +73,17 @@ def test_generate_new_fake_sentences(num_sentences: int):
 def test_preprocess_template(template_before: str, template_after: str):
     sentence_faker = PresidioSentenceFaker(locale="en", lower_case_ratio=0)
     assert sentence_faker._preprocess_template(template_before) == template_after
+
+
+def test_random_seed_reproduces_sentences():
+    def generate():
+        sentence_faker = PresidioSentenceFaker(
+            locale="en_US",
+            lower_case_ratio=0,
+            sentence_templates=["{{name}} lives in {{city}}"],
+            entity_providers=[],
+            random_seed=42,
+        )
+        return [s.full_text for s in sentence_faker.generate_new_fake_sentences(200)]
+
+    assert generate() == generate()
